@@ -143,7 +143,11 @@ export default function AssuntosPage({
             <TableBody>
               {filteredTopics.map((topic) => (
                 <TableRow key={topic.id}>
-                  <TableCell className="font-medium">{topic.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <Link href={`/professor/assuntos/${topic.id}`} className="hover:underline">
+                      {topic.name}
+                    </Link>
+                  </TableCell>
                   <TableCell>{topic.subjectName}</TableCell>
                   <TableCell className="max-w-xs truncate">
                     {topic.description}
