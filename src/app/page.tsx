@@ -37,7 +37,7 @@ export default function Home() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                    Potencialize seus estudos com o StudyBoost
+                    Aulas de Reforço Escolar com o Professor Diogo
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     Nossa plataforma conecta alunos e professores para um aprendizado mais eficaz e personalizado. Tire dúvidas, acesse materiais e gerencie seu progresso.
@@ -50,11 +50,11 @@ export default function Home() {
                 </div>
               </div>
               <Image
-                src="https://picsum.photos/600/400"
-                width="600"
-                height="400"
-                alt="Hero"
-                data-ai-hint="happy student"
+                src="https://png.pngtree.com/thumb_back/fw800/background/20230323/pngtree-education-classroom-background-image_2051857.jpg"
+                width="800"
+                height="533"
+                alt="Sala de aula"
+                data-ai-hint="classroom"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
               />
             </div>

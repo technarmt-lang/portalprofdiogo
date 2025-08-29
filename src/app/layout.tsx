@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'StudyBoost - Portal de Reforço Escolar',
+  title: 'Portal Prof Diogo - Aulas de Reforço Escolar',
   description: 'Potencialize seus estudos com a nossa plataforma de reforço escolar.',
 };
 

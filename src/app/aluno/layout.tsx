@@ -30,7 +30,7 @@ export default function AlunoLayout({ children }: { children: ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <GraduationCap className="w-6 h-6 text-primary" />
-            <h1 className="text-lg font-semibold font-headline">StudyBoost</h1>
+            <h1 className="text-lg font-semibold font-headline">Portal Prof Diogo</h1>
           </div>
         </SidebarHeader>
         <SidebarContent>
