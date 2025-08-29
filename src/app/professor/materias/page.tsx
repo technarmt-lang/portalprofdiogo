@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { placeholderSubjects } from "@/lib/placeholder-data";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -78,7 +79,11 @@ export default function MateriasPage() {
             <TableBody>
               {placeholderSubjects.map((subject) => (
                 <TableRow key={subject.id}>
-                  <TableCell className="font-medium">{subject.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <Link href={`/professor/assuntos?materia=${subject.id}`} className="hover:underline">
+                      {subject.name}
+                    </Link>
+                  </TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

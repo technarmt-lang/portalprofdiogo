@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { placeholderTopics, placeholderSubjects } from "@/lib/placeholder-data";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -15,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, PlusCircle } from "lucide-react";
+import { MoreHorizontal, PlusCircle, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -36,7 +37,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export default function AssuntosPage() {
+export default function AssuntosPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | undefined };
+}) {
+  const materiaId = searchParams?.materia;
+  const filteredTopics = materiaId
+    ? placeholderTopics.filter((topic) => topic.subjectId === materiaId)
+    : placeholderTopics;
+
+  const subjectName = materiaId
+    ? placeholderSubjects.find((s) => s.id === materiaId)?.name
+    : null;
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -59,27 +73,43 @@ export default function AssuntosPage() {
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="subject" className="text-right">Matéria</Label>
+                <Label htmlFor="subject" className="text-right">
+                  Matéria
+                </Label>
                 <Select>
                   <SelectTrigger className="col-span-3">
                     <SelectValue placeholder="Selecione uma matéria" />
                   </SelectTrigger>
                   <SelectContent>
-                    {placeholderSubjects.map(s => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
+                    {placeholderSubjects.map((s) => (
+                      <SelectItem key={s.id} value={s.id}>
+                        {s.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right">Nome</Label>
+                <Label htmlFor="name" className="text-right">
+                  Nome
+                </Label>
                 <Input id="name" className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-start gap-4">
-                <Label htmlFor="description" className="text-right pt-2">Descrição</Label>
+                <Label htmlFor="description" className="text-right pt-2">
+                  Descrição
+                </Label>
                 <Textarea id="description" className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="url" className="text-right">URL do Material</Label>
-                <Input id="url" placeholder="https://..." className="col-span-3" />
+                <Label htmlFor="url" className="text-right">
+                  URL do Material
+                </Label>
+                <Input
+                  id="url"
+                  placeholder="https://..."
+                  className="col-span-3"
+                />
               </div>
             </div>
             <DialogFooter>
@@ -88,6 +118,17 @@ export default function AssuntosPage() {
           </DialogContent>
         </Dialog>
       </div>
+      {subjectName && (
+        <div className="flex items-center gap-2 text-sm">
+          <span className="font-semibold">Filtrando por:</span>
+          <span className="bg-secondary text-secondary-foreground px-2 py-1 rounded-md flex items-center gap-1">
+            {subjectName}
+            <Link href="/professor/assuntos">
+              <X className="h-4 w-4 cursor-pointer hover:text-destructive" />
+            </Link>
+          </span>
+        </div>
+      )}
       <Card>
         <CardContent className="pt-6">
           <Table>
@@ -100,11 +141,13 @@ export default function AssuntosPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {placeholderTopics.map((topic) => (
+              {filteredTopics.map((topic) => (
                 <TableRow key={topic.id}>
                   <TableCell className="font-medium">{topic.name}</TableCell>
                   <TableCell>{topic.subjectName}</TableCell>
-                  <TableCell className="max-w-xs truncate">{topic.description}</TableCell>
+                  <TableCell className="max-w-xs truncate">
+                    {topic.description}
+                  </TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -115,7 +158,9 @@ export default function AssuntosPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem>Editar</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Excluir</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">
+                          Excluir
+                        </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
