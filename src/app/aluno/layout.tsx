@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   Bell,
+  Book,
   GraduationCap,
   HelpCircle,
   LogOut,
   Settings,
+  Users,
 } from "lucide-react";
 import {
   Sidebar,
@@ -38,6 +40,22 @@ export default function AlunoLayout({ children }: { children: ReactNode }) {
                 <Link href="/aluno/dashboard">
                   <HelpCircle />
                   Minhas Dúvidas
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <Link href="/aluno/materias">
+                  <Book />
+                  Matérias
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <Link href="/aluno/assuntos">
+                  <Users />
+                  Assuntos
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
