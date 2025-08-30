@@ -67,7 +67,8 @@ export const placeholderTopics: Topic[] = [
         subjectId: 'sub1',
         subjectName: 'Matemática',
         description: 'Aprenda a identificar e resolver equações quadráticas.',
-        studyMaterialUrl: 'https://www.youtube.com/watch?v=kibuL-G-W-I'
+        studyMaterialUrl: 'https://www.youtube.com/watch?v=kibuL-G-W-I',
+        createdAt: '2024-05-18T10:00:00Z',
     },
     {
         id: 'top2',
@@ -76,6 +77,7 @@ export const placeholderTopics: Topic[] = [
         subjectId: 'sub3',
         subjectName: 'História',
         description: 'Entenda as causas, o desenvolvimento e as consequências da Revolução Francesa.',
+        createdAt: '2024-05-19T11:00:00Z',
     },
     {
         id: 'top3',
@@ -84,6 +86,7 @@ export const placeholderTopics: Topic[] = [
         subjectId: 'sub2',
         subjectName: 'Português',
         description: 'Explore metáforas, metonímias e outras figuras de linguagem.',
-        studyMaterialUrl: 'https://brasilescola.uol.com.br/portugues/figuras-de-linguagem.htm'
+        studyMaterialUrl: 'https://brasilescola.uol.com.br/portugues/figuras-de-linguagem.htm',
+        createdAt: '2024-05-20T12:00:00Z',
     }
 ];

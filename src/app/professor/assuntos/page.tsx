@@ -44,9 +44,14 @@ export default function AssuntosPage({
   searchParams?: { [key: string]: string | undefined };
 }) {
   const materiaId = searchParams?.materia;
-  const filteredTopics = materiaId
-    ? placeholderTopics.filter((topic) => topic.subjectId === materiaId)
-    : placeholderTopics;
+  let filteredTopics = placeholderTopics;
+
+  if (materiaId) {
+    filteredTopics = placeholderTopics.filter((topic) => topic.subjectId === materiaId)
+  }
+
+  const sortedTopics = filteredTopics.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
 
   const subjectName = materiaId
     ? placeholderSubjects.find((s) => s.id === materiaId)?.name
@@ -143,7 +148,7 @@ export default function AssuntosPage({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredTopics.map((topic) => (
+              {sortedTopics.map((topic) => (
                 <TableRow key={topic.id}>
                    <TableCell className="font-mono">{topic.code}</TableCell>
                   <TableCell className="font-medium">

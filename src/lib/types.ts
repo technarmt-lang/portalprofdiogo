@@ -32,4 +32,5 @@ export type Topic = {
   subjectName: string;
   description: string;
   studyMaterialUrl?: string;
+  createdAt: string;
 };

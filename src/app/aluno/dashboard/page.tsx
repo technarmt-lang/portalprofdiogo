@@ -39,6 +39,9 @@ export default function AlunoDashboardPage({
     );
   }
 
+  const sortedDoubts = studentDoubts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+
   return (
     <div className="space-y-6">
       <div>
@@ -77,8 +80,8 @@ export default function AlunoDashboardPage({
             </CardHeader>
             <CardContent>
               <Accordion type="single" collapsible className="w-full">
-                {studentDoubts.length > 0 ? (
-                  studentDoubts.map((doubt, index) => (
+                {sortedDoubts.length > 0 ? (
+                  sortedDoubts.map((doubt, index) => (
                     <AccordionItem value={`item-${index}`} key={doubt.id}>
                       <AccordionTrigger>
                         <div className="flex items-center justify-between w-full pr-4">

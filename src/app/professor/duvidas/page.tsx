@@ -54,6 +54,9 @@ export default function DuvidasPage({
     );
   }
 
+  const sortedDoubts = filteredDoubts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -90,7 +93,7 @@ export default function DuvidasPage({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredDoubts.map((doubt) => (
+              {sortedDoubts.map((doubt) => (
                 <TableRow key={doubt.id}>
                   <TableCell className="font-mono">{doubt.code}</TableCell>
                   <TableCell className="font-medium">{doubt.studentName}</TableCell>
@@ -137,7 +140,7 @@ export default function DuvidasPage({
               ))}
             </TableBody>
           </Table>
-           {filteredDoubts.length === 0 && (
+           {sortedDoubts.length === 0 && (
             <p className="text-center text-muted-foreground py-8">
               Nenhuma dúvida encontrada.
             </p>

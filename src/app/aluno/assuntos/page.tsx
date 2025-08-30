@@ -37,6 +37,8 @@ export default function AssuntosPage({
     );
   }
 
+  const sortedTopics = filteredTopics.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
   const subjectName = materiaId
     ? placeholderSubjects.find((s) => s.id === materiaId)?.name
     : null;
@@ -86,7 +88,7 @@ export default function AssuntosPage({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredTopics.map((topic) => (
+              {sortedTopics.map((topic) => (
                 <TableRow key={topic.id}>
                   <TableCell className="font-mono">{topic.code}</TableCell>
                   <TableCell className="font-medium">
