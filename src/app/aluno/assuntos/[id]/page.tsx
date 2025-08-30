@@ -1,3 +1,4 @@
+
 import { placeholderTopics } from "@/lib/placeholder-data";
 import {
   Card,
@@ -10,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
 
 export default function AssuntoDetailPage({
   params,
@@ -34,7 +36,10 @@ export default function AssuntoDetailPage({
        </div>
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">{topic.name}</CardTitle>
+          <div className="flex items-center gap-4">
+            <CardTitle className="font-headline">{topic.name}</CardTitle>
+            <Badge variant="outline" className="font-mono">{topic.code}</Badge>
+          </div>
           <CardDescription>Matéria: {topic.subjectName}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

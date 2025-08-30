@@ -1,3 +1,4 @@
+
 import type { Doubt, ContactMessage, Subject, Topic } from './types';
 
 export const placeholderDoubts: Doubt[] = [
@@ -58,6 +59,7 @@ export const placeholderSubjects: Subject[] = [
 export const placeholderTopics: Topic[] = [
     {
         id: 'top1',
+        code: 'MAT001',
         name: 'Equações de 2º Grau',
         subjectId: 'sub1',
         subjectName: 'Matemática',
@@ -66,6 +68,7 @@ export const placeholderTopics: Topic[] = [
     },
     {
         id: 'top2',
+        code: 'HIS001',
         name: 'Revolução Francesa',
         subjectId: 'sub3',
         subjectName: 'História',
@@ -73,6 +76,7 @@ export const placeholderTopics: Topic[] = [
     },
     {
         id: 'top3',
+        code: 'POR001',
         name: 'Figuras de Linguagem',
         subjectId: 'sub2',
         subjectName: 'Português',

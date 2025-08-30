@@ -1,3 +1,4 @@
+
 export type Doubt = {
   id: string;
   studentName: string;
@@ -24,6 +25,7 @@ export type Subject = {
 
 export type Topic = {
   id: string;
+  code: string;
   name: string;
   subjectId: string;
   subjectName: string;

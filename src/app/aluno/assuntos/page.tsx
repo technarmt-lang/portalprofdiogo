@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { placeholderTopics, placeholderSubjects } from "@/lib/placeholder-data";
 import { Card, CardContent } from "@/components/ui/card";
@@ -9,7 +10,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Search, X } from "lucide-react";
 
 export default function AssuntosPage({
   searchParams,
@@ -17,9 +19,23 @@ export default function AssuntosPage({
   searchParams?: { [key: string]: string | undefined };
 }) {
   const materiaId = searchParams?.materia;
-  const filteredTopics = materiaId
-    ? placeholderTopics.filter((topic) => topic.subjectId === materiaId)
-    : placeholderTopics;
+  const searchTerm = searchParams?.busca || "";
+
+  let filteredTopics = placeholderTopics;
+
+  if (materiaId) {
+    filteredTopics = filteredTopics.filter(
+      (topic) => topic.subjectId === materiaId
+    );
+  }
+  
+  if (searchTerm) {
+    filteredTopics = filteredTopics.filter(
+      (topic) =>
+        topic.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        topic.code.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
 
   const subjectName = materiaId
     ? placeholderSubjects.find((s) => s.id === materiaId)?.name
@@ -27,13 +43,25 @@ export default function AssuntosPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold font-headline">Assuntos</h1>
           <p className="text-muted-foreground">
             Explore os tópicos e materiais de estudo de cada matéria.
           </p>
         </div>
+        <form className="w-full sm:w-auto">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              name="busca"
+              placeholder="Buscar por nome ou código..."
+              className="pl-8 sm:w-[300px]"
+              defaultValue={searchTerm}
+            />
+          </div>
+        </form>
       </div>
       {subjectName && (
         <div className="flex items-center gap-2 text-sm">
@@ -51,6 +79,7 @@ export default function AssuntosPage({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[120px]">Código</TableHead>
                 <TableHead>Assunto</TableHead>
                 <TableHead>Matéria</TableHead>
                 <TableHead>Descrição</TableHead>
@@ -59,8 +88,12 @@ export default function AssuntosPage({
             <TableBody>
               {filteredTopics.map((topic) => (
                 <TableRow key={topic.id}>
+                  <TableCell className="font-mono">{topic.code}</TableCell>
                   <TableCell className="font-medium">
-                    <Link href={`/aluno/assuntos/${topic.id}`} className="hover:underline">
+                    <Link
+                      href={`/aluno/assuntos/${topic.id}`}
+                      className="hover:underline"
+                    >
                       {topic.name}
                     </Link>
                   </TableCell>

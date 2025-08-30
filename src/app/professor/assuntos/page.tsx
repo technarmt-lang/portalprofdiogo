@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { placeholderTopics, placeholderSubjects } from "@/lib/placeholder-data";
 import { Card, CardContent } from "@/components/ui/card";
@@ -134,6 +135,7 @@ export default function AssuntosPage({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[120px]">Código</TableHead>
                 <TableHead>Assunto</TableHead>
                 <TableHead>Matéria</TableHead>
                 <TableHead>Descrição</TableHead>
@@ -143,6 +145,7 @@ export default function AssuntosPage({
             <TableBody>
               {filteredTopics.map((topic) => (
                 <TableRow key={topic.id}>
+                   <TableCell className="font-mono">{topic.code}</TableCell>
                   <TableCell className="font-medium">
                     <Link href={`/professor/assuntos/${topic.id}`} className="hover:underline">
                       {topic.name}
