@@ -1,6 +1,7 @@
 
 export type Doubt = {
   id: string;
+  code: string;
   studentName: string;
   subject: string;
   question: string;

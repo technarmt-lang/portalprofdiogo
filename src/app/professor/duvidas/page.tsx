@@ -1,3 +1,4 @@
+
 import { placeholderDoubts } from "@/lib/placeholder-data";
 import {
   Card,
@@ -22,7 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -33,21 +34,54 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 
-export default function DuvidasPage() {
+export default function DuvidasPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | undefined };
+}) {
+
+  const searchTerm = searchParams?.busca || "";
+  let filteredDoubts = placeholderDoubts;
+
+  if (searchTerm) {
+    filteredDoubts = filteredDoubts.filter(
+      (doubt) =>
+        doubt.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        doubt.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        doubt.studentName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold font-headline">Gerenciamento de Dúvidas</h1>
-        <p className="text-muted-foreground">
-          Visualize, responda e gerencie as dúvidas enviadas pelos alunos.
-        </p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+            <h1 className="text-2xl font-bold font-headline">Gerenciamento de Dúvidas</h1>
+            <p className="text-muted-foreground">
+            Visualize, responda e gerencie as dúvidas enviadas pelos alunos.
+            </p>
+        </div>
+         <form className="w-full sm:w-auto">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              name="busca"
+              placeholder="Buscar por aluno, texto ou código..."
+              className="pl-8 sm:w-[300px]"
+              defaultValue={searchTerm}
+            />
+          </div>
+        </form>
       </div>
       <Card>
         <CardContent className="pt-6">
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[120px]">Código</TableHead>
                 <TableHead>Aluno</TableHead>
                 <TableHead>Dúvida</TableHead>
                 <TableHead>Status</TableHead>
@@ -56,8 +90,9 @@ export default function DuvidasPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {placeholderDoubts.map((doubt) => (
+              {filteredDoubts.map((doubt) => (
                 <TableRow key={doubt.id}>
+                  <TableCell className="font-mono">{doubt.code}</TableCell>
                   <TableCell className="font-medium">{doubt.studentName}</TableCell>
                   <TableCell className="max-w-xs truncate">{doubt.question}</TableCell>
                   <TableCell>
@@ -85,7 +120,7 @@ export default function DuvidasPage() {
                       </DropdownMenu>
                        <DialogContent>
                           <DialogHeader>
-                            <DialogTitle>Responder Dúvida</DialogTitle>
+                            <DialogTitle>Responder Dúvida ({doubt.code})</DialogTitle>
                             <DialogDescription>De: {doubt.studentName} - {doubt.subject}</DialogDescription>
                           </DialogHeader>
                           <div className="space-y-4 py-4">
@@ -102,6 +137,11 @@ export default function DuvidasPage() {
               ))}
             </TableBody>
           </Table>
+           {filteredDoubts.length === 0 && (
+            <p className="text-center text-muted-foreground py-8">
+              Nenhuma dúvida encontrada.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

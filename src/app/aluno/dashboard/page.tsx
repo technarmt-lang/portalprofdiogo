@@ -1,3 +1,4 @@
+
 import { placeholderDoubts, placeholderSubjects } from "@/lib/placeholder-data";
 import {
   Card,
@@ -19,9 +20,24 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
 
-export default function AlunoDashboardPage() {
-  const studentDoubts = placeholderDoubts;
+export default function AlunoDashboardPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | undefined };
+}) {
+  const searchTerm = searchParams?.busca || "";
+  let studentDoubts = placeholderDoubts;
+
+  if (searchTerm) {
+    studentDoubts = studentDoubts.filter(
+      (doubt) =>
+        doubt.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        doubt.code.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -40,8 +56,24 @@ export default function AlunoDashboardPage() {
         <TabsContent value="view-doubts">
           <Card>
             <CardHeader>
-              <CardTitle>Suas Dúvidas</CardTitle>
-              <CardDescription>Aqui estão as dúvidas que você enviou.</CardDescription>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <CardTitle>Suas Dúvidas</CardTitle>
+                  <CardDescription>Aqui estão as dúvidas que você enviou.</CardDescription>
+                </div>
+                <form className="w-full sm:w-auto">
+                    <div className="relative">
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input
+                        type="search"
+                        name="busca"
+                        placeholder="Buscar por texto ou código..."
+                        className="pl-8 sm:w-[300px]"
+                        defaultValue={searchTerm}
+                        />
+                    </div>
+                </form>
+              </div>
             </CardHeader>
             <CardContent>
               <Accordion type="single" collapsible className="w-full">
@@ -50,7 +82,10 @@ export default function AlunoDashboardPage() {
                     <AccordionItem value={`item-${index}`} key={doubt.id}>
                       <AccordionTrigger>
                         <div className="flex items-center justify-between w-full pr-4">
-                          <span className="truncate max-w-xs md:max-w-md">{doubt.question}</span>
+                            <div className="flex items-center gap-4">
+                                <span className="font-mono text-xs text-muted-foreground">{doubt.code}</span>
+                                <span className="truncate max-w-xs md:max-w-md">{doubt.question}</span>
+                            </div>
                           <Badge variant={doubt.status === 'respondida' ? 'default' : 'secondary'} className={doubt.status === "respondida" ? "bg-green-500" : ""}>
                             {doubt.status}
                           </Badge>
@@ -72,7 +107,7 @@ export default function AlunoDashboardPage() {
                     </AccordionItem>
                   ))
                 ) : (
-                  <p className="text-center text-muted-foreground py-8">Você ainda não enviou nenhuma dúvida.</p>
+                  <p className="text-center text-muted-foreground py-8">Nenhuma dúvida encontrada.</p>
                 )}
               </Accordion>
             </CardContent>

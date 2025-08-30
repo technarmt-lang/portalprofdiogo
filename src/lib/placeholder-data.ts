@@ -4,6 +4,7 @@ import type { Doubt, ContactMessage, Subject, Topic } from './types';
 export const placeholderDoubts: Doubt[] = [
   {
     id: '1',
+    code: 'DUV001',
     studentName: 'Ana Silva',
     subject: 'Matemática',
     question: 'Como resolver uma equação de segundo grau pela fórmula de Bhaskara?',
@@ -13,6 +14,7 @@ export const placeholderDoubts: Doubt[] = [
   },
   {
     id: '2',
+    code: 'DUV002',
     studentName: 'Bruno Costa',
     subject: 'História',
     question: 'Quais foram as principais causas da Revolução Francesa?',
@@ -21,6 +23,7 @@ export const placeholderDoubts: Doubt[] = [
   },
   {
     id: '3',
+    code: 'DUV003',
     studentName: 'Carla Dias',
     subject: 'Biologia',
     question: 'O que é mitocôndria e qual a sua função na célula?',
